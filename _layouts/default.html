@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}
+    </title>
+    {% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <nav class="site-nav">
+          {% for item in site.navigation %}
+          <a href="{{ item.url | relative_url }}"
+             class="{% if page.url == item.url %}active{% endif %}">
+            {{ item.name }}
+          </a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main container">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          © {{ site.time | date: '%Y' }} {{ site.author.name | default: 'Blog4AI' }} ·
+          构建于 Jekyll · 样式参考
+          <a href="https://github.com/shenh10/papercache" target="_blank" rel="noopener">PaperCache</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

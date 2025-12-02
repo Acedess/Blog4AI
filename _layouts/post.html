@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <span class="post-date">{{ page.date | date: '%Y-%m-%d' }}</span>
+      {% if page.category_id %}
+        {% assign cat = site.paper_categories | where: "id", page.category_id | first %}
+        {% if cat %}
+        <span class="post-category">{{ cat.name }}</span>
+        {% endif %}
+      {% endif %}
+    </p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.paper_title %}
+    <p class="post-paper-title">{{ page.paper_title }}</p>
+    {% endif %}
+    {% if page.paper_authors or page.venue or page.year %}
+    <p class="post-paper-meta">
+      {% if page.paper_authors %}{{ page.paper_authors }}{% endif %}
+      {% if page.venue %} · {{ page.venue }}{% endif %}
+      {% if page.year %} · {{ page.year }}{% endif %}
+    </p>
+    {% endif %}
+    {% if page.paper_url %}
+    <p class="post-paper-link">
+      原文链接：
+      <a href="{{ page.paper_url }}" target="_blank" rel="noopener">
+        {{ page.paper_url }}
+      </a>
+    </p>
+    {% endif %}
+  </header>
+
+  <section class="post-content">
+    {{ content }}
+  </section>
+
+  {% if page.toc %}
+  <aside class="post-toc">
+    <h2>目录</h2>
+    <!-- 可以后续接入自动目录生成脚本 -->
+  </aside>
+  {% endif %}
+</article>
+
+

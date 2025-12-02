@@ -1,0 +1,66 @@
+---
+layout: home
+title: "AI 论文笔记"
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Blog4AI · 论文精读笔记</h1>
+    <p class="hero-subtitle">
+      参考 <a href="https://github.com/shenh10/papercache" target="_blank" rel="noopener">PaperCache</a> 的风格，系统化记录大语言模型、扩散模型与机器学习系统相关论文的阅读与思考。
+    </p>
+  </div>
+</section>
+
+<section class="category-grid">
+  <h2>按方向浏览</h2>
+  <div class="category-cards">
+    {% for cat in site.paper_categories %}
+    <a class="category-card" href="/collection.html#{{ cat.id }}">
+      <div class="category-card-body">
+        <h3>{{ cat.name }}</h3>
+        <p>查看该方向下的论文精读与实验笔记。</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="latest-posts">
+  <h2>最近更新</h2>
+  <div class="cards">
+    {% for post in site.posts limit:12 %}
+    <article class="paper-card">
+      <a href="{{ post.url | relative_url }}">
+        <div class="paper-card-thumb">
+          {% if post.thumb %}
+          <img src="{{ post.thumb }}" alt="{{ post.title }}">
+          {% else %}
+          <div class="paper-card-thumb-placeholder">AI</div>
+          {% endif %}
+        </div>
+        <div class="paper-card-body">
+          <div class="paper-meta">
+            <span class="paper-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+            {% if post.category_id %}
+            {% assign cat = site.paper_categories | where: "id", post.category_id | first %}
+            {% if cat %}
+            <span class="paper-tag">{{ cat.name }}</span>
+            {% endif %}
+            {% endif %}
+          </div>
+          <h3 class="paper-title">{{ post.title }}</h3>
+          {% if post.paper_title %}
+          <p class="paper-subtitle">{{ post.paper_title }}</p>
+          {% endif %}
+          <p class="paper-excerpt">
+            {{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}
+          </p>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+

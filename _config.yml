@@ -1,0 +1,61 @@
+title: "Blog4AI"
+description: "AI / ML 论文精读与学习笔记"
+url: "https://example.com" # 部署后改成你的域名 / GitHub Pages 地址
+baseurl: ""
+
+author:
+  name: "Your Name"
+  email: "you@example.com"
+
+lang: "zh-CN"
+timezone: "Asia/Shanghai"
+
+theme: null
+markdown: kramdown
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+collections:
+  posts:
+    output: true
+    permalink: /notes/:year/:month/:day/:title/
+
+permalink: /:categories/:title/
+
+paginate: 10
+paginate_path: "/page:num/"
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: true
+      toc: true
+
+navigation:
+  - name: "首页"
+    url: "/"
+  - name: "论文合集"
+    url: "/collection.html"
+  - name: "关于我"
+    url: "/about.html"
+  - name: "Slides"
+    url: "/slides.html"
+
+paper_categories:
+  - id: llm
+    name: "大语言模型 (LLM)"
+  - id: diffusion
+    name: "扩散模型"
+  - id: systems
+    name: "机器学习系统"
+  - id: theory
+    name: "理论与优化"
+  - id: others
+    name: "其他"
+
+

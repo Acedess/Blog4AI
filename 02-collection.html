@@ -1,0 +1,53 @@
+---
+layout: page
+title: "论文合集"
+permalink: /collection.html
+---
+
+<h1>论文合集</h1>
+
+{% for cat in site.paper_categories %}
+<section id="{{ cat.id }}" class="collection-section">
+  <h2>{{ cat.name }}</h2>
+  <div class="cards">
+    {% assign posts_in_cat = site.posts | where: "category_id", cat.id %}
+    {% if posts_in_cat.size == 0 %}
+      <p class="empty-hint">这个方向还没有笔记，欢迎从最近读到的论文开始记录。</p>
+    {% endif %}
+    {% for post in posts_in_cat %}
+      <article class="paper-card">
+        <a href="{{ post.url | relative_url }}">
+          <div class="paper-card-thumb">
+            {% if post.thumb %}
+            <img src="{{ post.thumb }}" alt="{{ post.title }}">
+            {% else %}
+            <div class="paper-card-thumb-placeholder">AI</div>
+            {% endif %}
+          </div>
+          <div class="paper-card-body">
+            <div class="paper-meta">
+              <span class="paper-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+              {% if post.tags %}
+                <span class="paper-tags">
+                  {% for tag in post.tags limit: 3 %}
+                  <span class="tag">{{ tag }}</span>
+                  {% endfor %}
+                </span>
+              {% endif %}
+            </div>
+            <h3 class="paper-title">{{ post.title }}</h3>
+            {% if post.paper_title %}
+            <p class="paper-subtitle">{{ post.paper_title }}</p>
+            {% endif %}
+            <p class="paper-excerpt">
+              {{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}
+            </p>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+
